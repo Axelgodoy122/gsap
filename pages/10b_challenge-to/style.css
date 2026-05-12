@@ -20,3 +20,7 @@
 .toast.two {
   background: linear-gradient(135deg, #ff7675, #fd79a8);
 }
+
+.toast.three {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+}

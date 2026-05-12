@@ -1,0 +1,53 @@
+.deck-wrapper {
+  position: relative;
+  width: 110px;
+  height: 150px;
+  margin: 0 auto 48px;
+}
+
+.card {
+  position: absolute;
+  width: 100px;
+  height: 140px;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  user-select: none;
+}
+
+.card.red {
+  color: #e74c3c;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.controls button {
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  background: #6c5ce7;
+  transition: opacity 0.2s;
+}
+
+.controls button:hover {
+  opacity: 0.85;
+}
+
+#reset {
+  background: #636e72;
+}

@@ -1,145 +1,231 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap");
 
+/* ── Base ── */
 main {
-  background: #fff;
+  background: #06060f;
   font-family: "Inter", sans-serif;
+  background-image: radial-gradient(
+    ellipse 90% 55% at 50% -8%,
+    rgba(120, 60, 240, 0.2),
+    transparent
+  );
 }
 
+/* ── Hero text ── */
+.text-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 5rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.text-content h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  background: linear-gradient(145deg, #ffffff 20%, #b496ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.5rem 0;
+}
+
+.text-content p {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 1.05rem;
+  max-width: 30rem;
+  line-height: 1.7;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* indicador de scroll */
+.text-content::after {
+  content: "";
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-right: 2px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+  transform: rotate(45deg) translateY(-0.4rem);
+  margin-top: 2.5rem;
+  animation: scroll-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: rotate(45deg) translateY(-0.4rem);
+    opacity: 0.25;
+  }
+  50% {
+    transform: rotate(45deg) translateY(0.3rem);
+    opacity: 0.7;
+  }
+}
+
+/* ── Card stack container ── */
 ul {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100dvh;
   position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 li {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  /* this is the key point */
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
 }
 
+/* ── Cards ── */
 .card {
-  border-radius: 3rem;
-  width: 30rem;
-  height: 33rem;
+  border-radius: 2.75rem;
+  width: 28rem;
+  height: 34rem;
   overflow: hidden;
-  padding-top: 4.5rem;
-  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  padding: 2.75rem 2.75rem 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* borde glossy interior */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
 }
 
 .card1 {
-  background-color: #f2f1f3;
+  background: linear-gradient(155deg, #f0eff6 0%, #d9d6e8 100%);
+  box-shadow:
+    0 60px 120px -20px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
   transform: translateY(0);
 }
 
 .card2 {
-  background-color: #00b2ff;
+  background: linear-gradient(155deg, #18ccff 0%, #0077cc 100%);
+  box-shadow:
+    0 60px 120px -20px rgba(0, 160, 255, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
   transform: translateY(110%);
 }
 
 .card3 {
-  background-color: #a981ff;
+  background: linear-gradient(155deg, #cc9fff 0%, #7030d8 100%);
+  box-shadow:
+    0 60px 120px -20px rgba(130, 60, 255, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
   transform: translateY(210%);
 }
 
-.card_content {
-  padding: 0 5rem;
+/* ── Card inner content ── */
+.card .content {
+  padding: 0;
+  margin-bottom: 1.25rem;
 }
 
-h3 {
-  background: #fff;
+.card h3 {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.85rem;
   width: fit-content;
-  padding: 0.3rem 0.5rem;
-  font-weight: 500;
-  margin-bottom: 1rem;
-}
-
-p {
-  text-wrap: pretty;
-  color: #fff;
-  font-weight: 400;
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .card1 h3 {
-  background: #000;
-  color: #fff;
+  background: rgba(0, 0, 0, 0.07);
+  color: rgba(0, 0, 0, 0.6);
 }
+
+.card p {
+  text-wrap: pretty;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
 .card1 p {
-  color: #6e6e73;
+  color: rgba(0, 0, 0, 0.48);
 }
 
+/* ── Media wrapper ── */
 .wrapper {
-  align-items: center;
+  flex: 1;
   display: flex;
-  flex-grow: 1;
+  align-items: flex-end;
   justify-content: center;
+  overflow: hidden;
 }
 
-img {
-  width: 100%;
+.wrapper img {
+  width: 108%;
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
+  border-radius: 1.5rem 1.5rem 0 0;
 }
 
-video {
-  width: 100%;
+.wrapper video {
+  width: 80%;
   object-fit: cover;
-  object-position: center;
-  transform: scale(0.8);
-  border-radius: 1rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  margin-bottom: 2.5rem;
 }
 
-span {
-  font-size: 20rem;
+/* "4K" display text */
+.wrapper span {
+  display: block;
   -webkit-text-fill-color: transparent;
-  background: linear-gradient(180deg, #140726, #711de2);
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(180, 100, 255, 0.35) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
-  font-size: 16rem;
-  font-weight: 800;
-  letter-spacing: -0.64rem;
-  line-height: 150%;
-  padding: 0 1rem;
+  font-size: 12rem;
+  font-weight: 900;
+  letter-spacing: -0.5rem;
+  line-height: 1;
+  padding: 0 1rem 2rem;
 }
 
+/* ── Spacer ── */
 .spacer {
   height: 100dvh;
-}
-
-.text-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.badge {
-  background-color: #f2f1f3;
-  padding: 0.5rem 1.5rem;
-  border-radius: 50px;
-}
-
-.text-content h1 {
-  font-size: 5rem;
-  font-weight: 800;
-  line-height: 100%;
-  letter-spacing: 0.01rem;
-  max-width: 50rem;
-  text-align: center;
-  color: black;
-  margin: 2rem 0;
-}
-
-.text-content p {
-  color: black;
-  font-size: 1.3rem;
-  max-width: 30rem;
-  text-align: center;
 }
